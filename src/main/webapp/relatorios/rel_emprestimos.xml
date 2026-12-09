@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="rel_emprestimos" pageWidth="595" pageHeight="842" columnWidth="555"
+              leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20">
+
+    <queryString>
+        <![CDATA[
+            SELECT e.id_emprestimo, c.nome AS cliente, ct.numero AS conta,
+                   e.valor, e.taxa_juros, e.parcelas,
+                   DATE_FORMAT(e.data_contratacao, '%d/%m/%Y') AS data_fmt, e.status
+            FROM emprestimo e
+            INNER JOIN cliente c ON e.id_cliente = c.id_cliente
+            INNER JOIN conta ct ON e.id_conta = ct.id_conta
+            ORDER BY e.data_contratacao DESC
+        ]]>
+    </queryString>
+
+    <field name="id_emprestimo" class="java.lang.Integer"/>
+    <field name="cliente" class="java.lang.String"/>
+    <field name="conta" class="java.lang.String"/>
+    <field name="valor" class="java.lang.Double"/>
+    <field name="taxa_juros" class="java.lang.Double"/>
+    <field name="parcelas" class="java.lang.Integer"/>
+    <field name="data_fmt" class="java.lang.String"/>
+    <field name="status" class="java.lang.String"/>
+
+    <title>
+        <band height="55">
+            <rectangle>
+                <reportElement x="0" y="0" width="555" height="50" backcolor="#0F2C59"/>
+            </rectangle>
+            <staticText>
+                <reportElement x="15" y="10" width="525" height="30" forecolor="#FFFFFF"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="16" isBold="true"/>
+                </textElement>
+                <text><![CDATA[CARTEIRA DE EMPRÉSTIMOS E ANÁLISE DE CRÉDITO]]></text>
+            </staticText>
+        </band>
+    </title>
+
+    <columnHeader>
+        <band height="25">
+            <rectangle>
+                <reportElement x="0" y="0" width="555" height="25" backcolor="#E2E8F0"/>
+            </rectangle>
+            <staticText>
+                <reportElement x="5" y="4" width="30" height="18"/>
+                <textElement><font isBold="true"/></textElement>
+                <text><![CDATA[ID]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="40" y="4" width="150" height="18"/>
+                <textElement><font isBold="true"/></textElement>
+                <text><![CDATA[Cliente]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="195" y="4" width="65" height="18"/>
+                <textElement><font isBold="true"/></textElement>
+                <text><![CDATA[Conta]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="265" y="4" width="80" height="18"/>
+                <textElement textAlignment="Right"><font isBold="true"/></textElement>
+                <text><![CDATA[Valor]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="350" y="4" width="45" height="18"/>
+                <textElement textAlignment="Center"><font isBold="true"/></textElement>
+                <text><![CDATA[Juros]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="400" y="4" width="40" height="18"/>
+                <textElement textAlignment="Center"><font isBold="true"/></textElement>
+                <text><![CDATA[Parc.]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="445" y="4" width="55" height="18"/>
+                <textElement textAlignment="Center"><font isBold="true"/></textElement>
+                <text><![CDATA[Data]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="502" y="4" width="50" height="18"/>
+                <textElement textAlignment="Center"><font isBold="true"/></textElement>
+                <text><![CDATA[Status]]></text>
+            </staticText>
+        </band>
+    </columnHeader>
+
+    <detail>
+        <band height="22">
+            <textField>
+                <reportElement x="5" y="2" width="30" height="18"/>
+                <textFieldExpression><![CDATA[$F{id_emprestimo}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="40" y="2" width="150" height="18"/>
+                <textFieldExpression><![CDATA[$F{cliente}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="195" y="2" width="65" height="18"/>
+                <textFieldExpression><![CDATA[$F{conta}]]></textFieldExpression>
+            </textField>
+            <textField pattern="R$ #,##0.00">
+                <reportElement x="265" y="2" width="80" height="18"/>
+                <textElement textAlignment="Right"/>
+                <textFieldExpression><![CDATA[$F{valor}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="350" y="2" width="45" height="18"/>
+                <textElement textAlignment="Center"/>
+                <textFieldExpression><![CDATA[$F{taxa_juros} + "%"]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="400" y="2" width="40" height="18"/>
+                <textElement textAlignment="Center"/>
+                <textFieldExpression><![CDATA[$F{parcelas} + "x"]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="445" y="2" width="55" height="18"/>
+                <textElement textAlignment="Center"/>
+                <textFieldExpression><![CDATA[$F{data_fmt}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="502" y="2" width="50" height="18"/>
+                <textElement textAlignment="Center"/>
+                <textFieldExpression><![CDATA[$F{status}]]></textFieldExpression>
+            </textField>
+            <line>
+                <reportElement x="0" y="21" width="555" height="1" forecolor="#CBD5E1"/>
+            </line>
+        </band>
+    </detail>
+</jasperReport>

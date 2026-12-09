@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="rel_cartoes" pageWidth="595" pageHeight="842" columnWidth="555"
+              leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20">
+
+    <queryString>
+        <![CDATA[
+            SELECT ca.id_cartao, c.nome AS cliente, ct.numero AS conta,
+                   ca.numero AS num_cartao, ca.tipo, ca.bandeira,
+                   ca.limite_credito, DATE_FORMAT(ca.validade, '%d/%m/%Y') AS validade_fmt, ca.status
+            FROM cartao ca
+            INNER JOIN conta ct ON ca.id_conta = ct.id_conta
+            INNER JOIN cliente c ON ct.id_cliente = c.id_cliente
+            ORDER BY ca.limite_credito DESC
+        ]]>
+    </queryString>
+
+    <field name="id_cartao" class="java.lang.Integer"/>
+    <field name="cliente" class="java.lang.String"/>
+    <field name="conta" class="java.lang.String"/>
+    <field name="num_cartao" class="java.lang.String"/>
+    <field name="tipo" class="java.lang.String"/>
+    <field name="bandeira" class="java.lang.String"/>
+    <field name="limite_credito" class="java.lang.Double"/>
+    <field name="validade_fmt" class="java.lang.String"/>
+    <field name="status" class="java.lang.String"/>
+
+    <title>
+        <band height="55">
+            <rectangle>
+                <reportElement x="0" y="0" width="555" height="50" backcolor="#0F2C59"/>
+            </rectangle>
+            <staticText>
+                <reportElement x="15" y="10" width="525" height="30" forecolor="#FFFFFF"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="16" isBold="true"/>
+                </textElement>
+                <text><![CDATA[BASE DE CARTÕES EMITIDOS E LIMITES DE CRÉDITO]]></text>
+            </staticText>
+        </band>
+    </title>
+
+    <columnHeader>
+        <band height="25">
+            <rectangle>
+                <reportElement x="0" y="0" width="555" height="25" backcolor="#E2E8F0"/>
+            </rectangle>
+            <staticText>
+                <reportElement x="5" y="4" width="125" height="18"/>
+                <textElement><font isBold="true"/></textElement>
+                <text><![CDATA[Titular]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="135" y="4" width="105" height="18"/>
+                <textElement><font isBold="true"/></textElement>
+                <text><![CDATA[Nº Cartão]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="245" y="4" width="60" height="18"/>
+                <textElement><font isBold="true"/></textElement>
+                <text><![CDATA[Tipo]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="308" y="4" width="62" height="18"/>
+                <textElement><font isBold="true"/></textElement>
+                <text><![CDATA[Bandeira]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="372" y="4" width="75" height="18"/>
+                <textElement textAlignment="Right"><font isBold="true"/></textElement>
+                <text><![CDATA[Limite]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="452" y="4" width="52" height="18"/>
+                <textElement textAlignment="Center"><font isBold="true"/></textElement>
+                <text><![CDATA[Validade]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="506" y="4" width="46" height="18"/>
+                <textElement textAlignment="Center"><font isBold="true"/></textElement>
+                <text><![CDATA[Status]]></text>
+            </staticText>
+        </band>
+    </columnHeader>
+
+    <detail>
+        <band height="22">
+            <textField>
+                <reportElement x="5" y="2" width="125" height="18"/>
+                <textFieldExpression><![CDATA[$F{cliente}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="135" y="2" width="105" height="18"/>
+                <textFieldExpression><![CDATA[$F{num_cartao}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="245" y="2" width="60" height="18"/>
+                <textFieldExpression><![CDATA[$F{tipo}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="308" y="2" width="62" height="18"/>
+                <textFieldExpression><![CDATA[$F{bandeira}]]></textFieldExpression>
+            </textField>
+            <textField pattern="R$ #,##0.00">
+                <reportElement x="372" y="2" width="75" height="18"/>
+                <textElement textAlignment="Right"/>
+                <textFieldExpression><![CDATA[$F{limite_credito}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="452" y="2" width="52" height="18"/>
+                <textElement textAlignment="Center"/>
+                <textFieldExpression><![CDATA[$F{validade_fmt}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="506" y="2" width="46" height="18"/>
+                <textElement textAlignment="Center"/>
+                <textFieldExpression><![CDATA[$F{status}]]></textFieldExpression>
+            </textField>
+            <line>
+                <reportElement x="0" y="21" width="555" height="1" forecolor="#CBD5E1"/>
+            </line>
+        </band>
+    </detail>
+</jasperReport>
